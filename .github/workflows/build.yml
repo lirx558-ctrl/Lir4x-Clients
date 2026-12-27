@@ -1,32 +1,21 @@
 name: Lir4x Build
-
 'on': [push, workflow_dispatch]
-
 jobs:
-build:
-runs-on: ubuntu-latest
-
-steps:
-  - name: Checkout
-    uses: actions/checkout@v5
-
-  - name: Setup Java
-    uses: actions/setup-java@v5
-    with:
-      distribution: temurin
-      java-version: '21'
-
-  - name: Setup Gradle
-    uses: gradle/actions/setup-gradle@v5
-    with:
-      gradle-version: '9.9.0'
-
-  - name: Build
-    run: gradle build --no-daemon --stacktrace
-
-  - name: Upload JAR
-    uses: actions/upload-artifact@v4
-    with:
-      name: Lir4x-Client
-      path: build/libs/*.jar
-      if-no-files-found: error
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '9.9.0'
+      - name: Build
+        run: gradle build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lir4x-Client
+          path: build/libs/*.jar
+          if-no-files-found: error
