@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.pvpclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GameRendererMixin", "InGameHudMixin", "OverlayTextureAccessor", "EquipmentRendererMixin", "ItemEntityRendererMixin", "ItemStateMixin", "BossBarMixin", "FireMixin", "HandMixin", "RainMixin", "AttackMixin", "KeyBindingAccessor", "ExtraKeysMixin", "SkinMixin", "LookMixin", "CameraMixin", "OutlineMixin", "FogMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
